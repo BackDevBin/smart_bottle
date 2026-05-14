@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💧 Smart Bottle Alarm</title>
+    <link rel="stylesheet" href="control.css" />
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+      <div class="user-info">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+          alt="user"
+          class="user-icon"
+        />
+        <div>
+          <div class="user-name" id="userName">...</div>
+          <div class="user-email" id="userEmail">...</div>
+        </div>
+      </div>
+      <button id="backBtn">&#8592; back</button>
+    </header>
+
+    <main class="container">
+      <!-- ===== ALARM MODE CARD ===== -->
+      <section class="card">
+        <h2>Set Daily Drink Goal</h2>
+
+        <div class="radio-container">
+          <label>
+            <input type="radio" name="mode" value="default" checked />
+            Default (4L)
+          </label>
+          <label>
+            <input type="radio" name="mode" value="custom" />
+            Custom
+          </label>
+        </div>
+
+        <div id="customSettings">
+          <label>Daily Goal (ml):</label>
+          <input type="number" id="customGoal" placeholder="e.g. 3000" />
+
+          <label>Start Time:</label>
+          <input type="time" id="customStart" />
+
+          <label>Interval (minutes):</label>
+          <input type="number" id="customInterval" placeholder="e.g. 60" />
+        </div>
+
+        <div class="button-container">
+          <button id="startBtn">Set Alert</button>
+          <button id="stopCurrentBtn">Stop Current</button>
+          <button id="stopAllBtn">Stop All</button>
+        </div>
+
+        <h3 id="status"></h3>
+        <h4 id="countdown"></h4>
+      </section>
+
+      <!-- ===== MANUAL UPDATE CARD ===== -->
+      <section class="card manual-update">
+        <h2>Manual Update</h2>
+
+        <div class="manual-inputs">
+          <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="manualDate" />
+          </div>
+
+          <div class="input-group">
+            <label>Quantity (ml)</label>
+            <input type="number" id="manualQty" placeholder="e.g. 250" />
+          </div>
+        </div>
+
+        <div class="manual-buttons">
+          <button id="addWater">Add</button>
+          <button id="removeWater">Remove</button>
+        </div>
+      </section>
+
+      <!-- ===== LOGOUT ===== -->
+      <section class="logout-section">
+        <button id="logoutBtn">Logout</button>
+      </section>
+    </main>
+
+    <!-- ===== ALERT MESSAGE ===== -->
+    <div id="customAlert" class="alert-box hidden">
+      <div class="alert-content">
+        <span id="alertIcon" style="font-size: 30px">❌</span>
+        <h3 id="alertTitle">Title</h3>
+        <p id="alertMessage">Message</p>
+        <button id="alertOk">OK</button>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="control.js" type="module"></script>
+  </body>
+</html>

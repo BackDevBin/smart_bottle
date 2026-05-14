@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Bottle — Dashboard</title>
+    <link rel="stylesheet" href="dashstyle.css" />
+    <!-- Chart.js for Weekly Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+      <div class="user-info">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+          alt="user"
+          class="user-icon"
+        />
+        <div>
+          <div class="user-name" id="userName">...</div>
+          <div class="user-email" id="userEmail">...</div>
+        </div>
+      </div>
+      <button id="accessBtn">Device Control ></button>
+    </header>
+
+    <main class="container">
+      <!-- <h1>Smart Bottle Live Data</h1> -->
+
+      <!-- ===== SENSOR + UVC GRID ===== -->
+      <div class="grid-2x2">
+        <div class="card" id="card-level">
+          <div class="label">Water Level</div>
+          <div id="level" class="value">—</div>
+          <div id="levelStatus" class="status-text">—</div>
+        </div>
+
+        <div class="card" id="card-temperature">
+          <div class="label">Temperature</div>
+          <div id="temperature" class="value">—</div>
+          <div id="tempStatus" class="status-text">—</div>
+        </div>
+
+        <div class="card" id="card-turbidity">
+          <div class="label">Water Quality</div>
+          <div id="turbidity" class="value">—</div>
+          <div id="turbStatus" class="status-text">—</div>
+        </div>
+
+        <div class="card" id="card-uvc">
+          <div class="label">UVC Light</div>
+          <button id="uvcBtn" class="uvc-off">Turn ON</button>
+          <div id="uvcTimer" class="status-text">Status: OFF</div>
+        </div>
+      </div>
+
+      <!-- ===== PROGRESS BAR ===== -->
+      <h2>Daily Progress</h2>
+      <div class="progress-container">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div id="progressText" class="progress-text">0L / 4L</div>
+
+      <!-- =========== congrats modal =========== -->
+
+      <div id="goalPopup" class="popup">
+        🎉 Congratulations! Daily Water Goal Completed! 🥤
+      </div>
+
+      <!-- ===== WEEKLY CHART ===== -->
+      <h2>Weekly Chart</h2>
+      <canvas id="weeklyChart"></canvas>
+    </main>
+
+    <!-- ===== USER MANUAL SECTION START ===== -->
+
+    <section class="manual-section">
+      <!-- <h2 class="manual-main-title">Smart Water Bottle Apps</h2> -->
+      <h2 class="manual-main-title-two">User Manual</h2>
+
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-title">Drinking Guidance</div>
+          <div class="accordion-content">
+            <p>
+              Always ensure your water is safe before drinking. Only drink when
+              the water is confirmed to be purified, with a turbidity level
+              between 0–9 NTU, indicating clear and clean quality.
+            </p>
+            <p>
+              For added safety, activate the UV sterilization feature to
+              eliminate harmful bacteria and ensure the water is fully
+              disinfected.
+            </p>
+            <p>Stay hydrated, stay safe!</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">Water Level Measurement</div>
+          <div class="accordion-content">
+            <ul>
+              <li>Ultrasonic sensor is used</li>
+              <li>Empty distance: 18 cm</li>
+              <li>1 cm ≈ 50 ml (900 ml)</li>
+              <li>Full: ≥ 700 ml</li>
+              <li>Medium: ≥ 300 ml</li>
+              <li>Low: &lt; 300 ml</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">Temperature Monitoring</div>
+          <div class="accordion-content">
+            <ul>
+              <li>LM35 waterproof sensor</li>
+              <li>Range: -55°C to +150°C</li>
+              <li>Cold: &lt; 20°C</li>
+              <li>Normal: 20°C – 35°C</li>
+              <li>Hot: &gt; 35°C</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">Water Quality Monitoring</div>
+          <div class="accordion-content">
+            <ul>
+              <li>Turbidity sensor(Nephelometric Turbidity Units)</li>
+              <li>Safe: 0 – 9 NTU</li>
+              <li>Unsafe: &gt; 9 NTU</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">UVC Light Sterilization</div>
+          <div class="accordion-content">
+            <ul>
+              <li>Wavelength: 200–280 nm</li>
+              <li>Destroys bacteria DNA/RNA</li>
+              <li>Works in 30–60 seconds</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">Hydration Tracking & Features</div>
+          <div class="accordion-content">
+            <ul>
+              <li>Daily progress bar</li>
+              <li>Weekly drinking chart</li>
+              <li>Default & custom alarms</li>
+              <li>Manual water update option</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+
+    <div id="waterModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <p>🚰 Water level dropped! Did you drink water?</p>
+        <button id="modalYes">Yes</button>
+        <button id="modalNo">No</button>
+      </div>
+    </div>
+
+    <script type="module" src="dash.js"></script>
+  </body>
+</html>

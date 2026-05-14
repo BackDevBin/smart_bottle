@@ -1,0 +1,21 @@
+const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+};
+
+//তোমার প্রজেক্টের root folder-এ একটি ফাইল বানাও:
+
+//.env
+
+VITE_FIREBASE_API_KEY=AIzaSyBI9-XNpiKB6jtqBJstAR0WLLFITS1LeXY
+VITE_FIREBASE_AUTH_DOMAIN=waterdemo-22f39.firebaseapp.com
+VITE_FIREBASE_DATABASE_URL=https://waterdemo-22f39-default-rtdb.asia-southeast1.firebasedatabase.app
+VITE_FIREBASE_PROJECT_ID=waterdemo-22f39
+VITE_FIREBASE_STORAGE_BUCKET=waterdemo-22f39.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=897796160085
+VITE_FIREBASE_APP_ID=1:897796160085:web:ec5e4c1a234ebe5be8f2dc
